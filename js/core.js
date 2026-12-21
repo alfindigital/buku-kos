@@ -412,11 +412,11 @@ export function formula(kind, d) {
 
 export function lineLabel(line) {
   if (line.type === 'sewa') return `Sewa ${F.formatDate(line.periodStart)} sampai ${F.formatDate(line.periodEnd)}`;
-  if (line.type === 'listrik') return 'Listrik';
+  if (line.type === 'listrik') return `Listrik, dicatat ${F.formatDate(line.date)}`;
   if (line.type === 'token') return `Token listrik ${F.formatDate(line.date)}`;
   if (line.type === 'penyesuaian') return `Penyesuaian: ${line.reason}`;
   if (line.periodStart) return `Air ${F.formatDate(line.periodStart)} sampai ${F.formatDate(line.periodEnd)}`;
-  return 'Air';
+  return `Air, dicatat ${F.formatDate(line.date)}`;
 }
 
 // ---------- koreksi ----------
@@ -507,7 +507,9 @@ export function ledger(s, tenancyId, today) {
     return { bill, total, paid, remaining: total - paid, status: billStatus(total, paid, bill.due, today) };
   });
   const sum = (k) => rows.reduce((n, r) => n + r[k], 0);
-  return { rows, open: rows.filter((r) => r.remaining > 0), received, credit: pool, total: sum('total'), paid: sum('paid'), remaining: sum('remaining') };
+  // late: hanya sisa yang jatuh temponya sudah lewat, bukan semua yang belum dibayar.
+  const late = rows.reduce((n, r) => n + (r.status === 'lewat' ? r.remaining : 0), 0);
+  return { rows, open: rows.filter((r) => r.remaining > 0), late, received, credit: pool, total: sum('total'), paid: sum('paid'), remaining: sum('remaining') };
 }
 
 // Pembayaran ini menutup tagihan yang mana saja, dan sisa setelahnya.

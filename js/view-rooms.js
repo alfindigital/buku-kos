@@ -135,8 +135,7 @@ function roomCard(st, room, now) {
   let status;
   if (t) {
     const led = C.ledger(st, t.id, now);
-    const late = led.open.some((r) => r.status === 'lewat');
-    status = [h('strong', {}, t.name), led.remaining ? chip(`${late ? 'Telat' : 'Belum lunas'} ${F.formatRupiah(led.remaining)}`, late ? 'lewat' : 'belum') : chip('Lunas', 'lunas')];
+    status = [h('strong', {}, t.name), led.remaining ? chip(led.late ? `Telat ${F.formatRupiah(led.late)}` : `Belum lunas ${F.formatRupiah(led.remaining)}`, led.late ? 'lewat' : 'belum') : chip('Lunas', 'lunas')];
   } else status = [h('strong', {}, reno ? 'Direnovasi' : 'Kosong'), chip(reno ? `sampai ${F.formatDate(reno.end)}` : 'Siap diisi', 'netral')];
   return h('li', {}, h('a', { class: 'door', href: `#/kamar/${room.id}` }, plate(room.code), h('span', { class: 'door__info' }, status)));
 }

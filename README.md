@@ -2,7 +2,7 @@
 
 Catatan untuk pemilik kos, kontrakan, dan ruko kecil (sekitar 2 sampai 40 kamar) yang sekarang masih memakai buku tulis. Hitung listrik per kamar dengan rumus yang kelihatan, pantau sewa dan cicilan, lihat kamar kosong, dan catat keluhan. Jalan di browser, tanpa akun.
 
-**Coba langsung:** DEMO_URL
+**Coba langsung:** https://buku-kos.pages.dev
 
 ## Yang bisa dilakukan
 

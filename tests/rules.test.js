@@ -357,3 +357,14 @@ test('data contoh sehat dan selalu relatif ke hari ini', () => {
     assert.ok(s.tenancies.every((t) => /contoh/.test(t.name) && /^0812-0000-00\d\d$/.test(t.phone)));
   }
 });
+
+test('yang disebut telat hanya tagihan yang jatuh temponya sudah lewat', () => {
+  const s = C.emptyState();
+  const r = room(s);
+  const t = tenant(s, r, {}, '2027-04-01');
+  C.recordReading(s, { roomId: r.id, kind: 'listrik', date: '2027-04-20', value: 134250, price: 170000 }, '2027-04-20');
+  const led = C.ledger(s, t.id, '2027-04-20');
+  assert.equal(led.remaining, 957250);
+  assert.equal(led.late, 800000);
+  assert.equal(C.ledger(s, t.id, '2027-04-01').late, 0);
+});

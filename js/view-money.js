@@ -228,7 +228,7 @@ export function viewBilling() {
     h('a', { class: 'item__row', href: `#/penyewa/${t.id}` },
       h('span', {}, plate(room.code), ' ', h('strong', {}, t.name)),
       h('span', { class: 'item__side' }, h('strong', {}, money(led.remaining)), statusChip(led.open[0]?.status || 'lunas'))),
-    led.open.length ? hint(`Jatuh tempo tertua ${F.formatDate(led.open[0].bill.due)}.`) : led.credit ? hint(`Saldo lebih ${money(led.credit)}.`) : null,
+    led.open.length ? hint(`${led.late && led.late < led.remaining ? `Yang sudah telat ${money(led.late)}. ` : ''}Jatuh tempo tertua ${F.formatDate(led.open[0].bill.due)}.`) : led.credit ? hint(`Saldo lebih ${money(led.credit)}.`) : null,
     led.open.length ? actions(button('Catat pembayaran', () => payDialog(t.id), 'btn--small btn--primary'), waButton(t.id, 'WhatsApp', 'btn--small')) : null);
   if (!list.length) return [pageHead('Tagihan'), empty('Belum ada tagihan', 'Tagihan sewa muncul sendiri setelah ada penyewa di kamar.', link('Ke daftar kamar', '#/kamar', 'btn--primary'))];
   return [
