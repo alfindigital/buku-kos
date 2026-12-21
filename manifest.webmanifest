@@ -1,0 +1,23 @@
+{
+  "name": "Buku Kos",
+  "short_name": "Buku Kos",
+  "description": "Catatan kos, kontrakan, dan ruko. Data tetap di perangkatmu.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eceff6",
+  "theme_color": "#1c3177",
+  "lang": "id",
+  "dir": "ltr",
+  "categories": ["business", "finance", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Catat meter", "short_name": "Meteran", "url": "./#/meteran" },
+    { "name": "Tagihan", "short_name": "Tagihan", "url": "./#/tagihan" }
+  ]
+}
