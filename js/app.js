@@ -42,6 +42,7 @@ export function render() {
   }
   main.replaceChildren(...[content].flat(9).filter(Boolean));
   renderBanners();
+  document.getElementById('terang').hidden = name !== '' || S.store.state.rooms.length > 0;
   window.scrollTo(0, moved ? 0 : y);
   if (moved) main.focus({ preventScroll: true });
 }
@@ -82,5 +83,5 @@ document.addEventListener('visibilitychange', () => {
 render();
 try { navigator.storage?.persist?.(); } catch { /* abaikan */ }
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  navigator.serviceWorker.register('sw.js').catch(() => { /* mode offline itu bonus */ });
+  navigator.serviceWorker.register('/sw.js').catch(() => { /* mode offline itu bonus */ });
 }

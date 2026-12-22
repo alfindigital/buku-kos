@@ -1,11 +1,12 @@
 // Service worker: simpan berkas aplikasi supaya bisa dibuka tanpa internet.
-// Naikkan VERSI setiap kali berkas aplikasi berubah.
-const VERSI = 'buku-kos-v1';
+// Naikkan VERSI setiap kali berkas aplikasi atau daftar halaman berubah.
+const VERSI = 'buku-kos-v2';
 const BERKAS = [
-  './', 'index.html', 'css/style.css', 'manifest.webmanifest',
-  'js/app.js', 'js/core.js', 'js/format.js', 'js/messages.js', 'js/backup.js', 'js/sample.js', 'js/store.js', 'js/ui.js',
-  'js/view-rooms.js', 'js/view-money.js', 'js/view-meter.js', 'js/view-other.js',
-  'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png',
+  '/', '/hitung-listrik-kos/', '/tagihan-sewa-kos/', '/tingkat-hunian-kos/',
+  '/manifest.webmanifest', '/css/style.css', '/js/app.js', '/js/backup.js', '/js/beranda.js',
+  '/js/core.js', '/js/format.js', '/js/messages.js', '/js/sample.js', '/js/store.js',
+  '/js/ui.js', '/js/view-meter.js', '/js/view-money.js', '/js/view-other.js', '/js/view-rooms.js',
+  '/icons/apple-touch-icon.png', '/icons/favicon-32.png', '/icons/icon-192.png', '/icons/icon-512.png',
 ];
 
 self.addEventListener('install', (e) => {
@@ -36,6 +37,10 @@ self.addEventListener('fetch', (e) => {
         if (res.ok) { const copy = res.clone(); caches.open(VERSI).then((c) => c.put(req, copy)); }
         return res;
       })
-      .catch(() => caches.match(req, { ignoreSearch: true }).then((hit) => hit || caches.match('index.html')))
+      .catch(async () => {
+        // Hanya dari versi ini, supaya halaman dan skripnya selalu sepasang.
+        const c = await caches.open(VERSI);
+        return (await c.match(req, { ignoreSearch: true })) || (req.mode === 'navigate' && (await c.match('/'))) || Response.error();
+      })
   );
 });

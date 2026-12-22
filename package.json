@@ -1,13 +1,17 @@
 {
   "name": "buku-kos",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Catatan kos, kontrakan, dan ruko: kamar, listrik per kamar, sewa dan cicilan, keluhan. Jalan di browser, data tetap di perangkatmu.",
   "type": "module",
   "private": true,
   "license": "MIT",
   "scripts": {
-    "test": "node tools/test.js",
-    "start": "node tools/serve.js",
+    "build": "node tools/build.mjs",
+    "test": "npm run build && node tools/test.js",
+    "start": "npm run build && node tools/serve.js",
     "icons": "node tools/make-icons.js"
+  },
+  "devDependencies": {
+    "astro": "^7.5.3"
   }
 }

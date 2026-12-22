@@ -3,6 +3,7 @@ import * as C from './core.js';
 import * as F from './format.js';
 import * as M from './messages.js';
 import { h, button, link, plate, chip, hint, actions, pageHead, section, empty, rows, field, formDialog, confirmDialog, toast, download } from './ui.js';
+import { BERANDA } from './beranda.js';
 import * as S from './store.js';
 import { makeBackup, parseBackup } from './backup.js';
 import { render } from './app.js';
@@ -109,8 +110,8 @@ export function viewOccupancy(param) {
 
 function firstRun() {
   return h('div', { class: 'welcome' },
-    h('h1', {}, 'Buku kos yang menghitung listriknya sendiri'),
-    h('p', {}, 'Catat kamar, angka meter, sewa dan cicilan, serta keluhan. Semua tersimpan di browser ini saja.'),
+    h('h1', {}, BERANDA.h1),
+    h('p', {}, BERANDA.p),
     actions(
       button('Mulai isi kamar', () => { location.hash = '#/kamar'; setTimeout(() => roomDialog(), 0); }, 'btn--primary'),
       button('Coba data contoh', () => { if (S.startSample()) done('Data contoh dibuka. Semuanya fiktif.'); else toast('Penyimpanan browser diblokir atau penuh.'); })),
